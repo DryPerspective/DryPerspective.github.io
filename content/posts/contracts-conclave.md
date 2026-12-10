@@ -7,7 +7,7 @@ tags: []
 ShowToc: true
 ---
 
-I was fortunate enough to attend the Buzios meeting of the C++ Standards Committee. What was originally planned to be a fairly normal meeting to work on C++29 was suddenly restructured to handle the unprecedented situation of the failed C++26 ballot.
+I was fortunate enough to attend the Búzios meeting of the C++ Standards Committee. What was originally planned to be a fairly normal meeting to work on C++29 was suddenly restructured to handle the unprecedented situation of the failed C++26 ballot.
 
 To clarify the situation, it is best to explain the way the committee is structured and describe how we got to where we are today. What we commonly call the C++ Standards Committee has a full designation of ISO/IEC JTC1/SC22/WG21. That's the ISO/IEC Joint Technical Committee 1 (Information and Communications Technology), Subcommittee 22 (Programming Languages), Working Group 21 (C++). When we throw around the term "the standards committee" we usually refer to WG21.
 
@@ -96,7 +96,7 @@ Supporters of contracts argue that what is in C++26 is a minimal viable product,
 
 ## The Conclave
 
-When the DIS vote failed, the WG21 convenorship team announced that the Buzios meeting would be reprioritised to resolve the matter of C++26 before any C++29 work would be done. The opening plenary, which is typically a brief administrative session on Monday morning to introduce the host and approve the agenda, was instead extended to cover all of Monday and Tuesday and dedicated to resolving the issue of the failed DIS ballot. The entire committee would be sequestered in the room to discuss, deliberate, and plan the solution with no other work going on alongside.
+When the DIS vote failed, the WG21 convenorship team announced that the Búzios meeting would be reprioritised to resolve the matter of C++26 before any C++29 work would be done. The opening plenary, which is typically a brief administrative session on Monday morning to introduce the host and approve the agenda, was instead extended to cover all of Monday and Tuesday and dedicated to resolving the issue of the failed DIS ballot. The entire committee would be sequestered in the room to discuss, deliberate, and plan the solution with no other work going on alongside.
 
 ISO rules give WG21 four options:
 
@@ -213,13 +213,13 @@ namespace N {
 }
 ```
 
-When reflecting on `Q::x`, if `N::x` would find the same, existing entity without the using declarator, then `^^Q::x` is well-formed and behaves as expected. This provides a solution which resolves the existing problems while not precluding further work to reflect on using declarators, and was added to the new DIS and the C++29 Working Draft.
+Reflecting via `^^N::x` is well-formed and behaves as expected if `N::x` was already well-formed and names the existing object without a using declaration. This resolves the issue with `import std;` and also flattens inline and unnamed namespaces. It provides a solution which resolves the existing problems while not precluding further work to reflect on using declarations, and was added to the new DIS and the C++29 Working Draft.
 
 ### Expanded Classes as Template Arguments
 
 Another NB comment pointed out that the new reflection functions usually return `std::string_view` and `std::span` over strings and ranges of elements, and that as these types are not structural, the results of these functions cannot be used as template arguments. It also means that `std::meta::define_static_array` can only form arrays of structural types as it internally promotes them to template arguments. Extending which types can be used as template arguments is an existing area of interest for C++29, and there are already several proposals which explore the space ([P4414](https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2026/p4414r0.html), [P4340](https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2026/p4340r0.html), [P4442](https://isocpp.org/files/papers/D4442R0.html), [P4484](https://isocpp.org/files/papers/D4484R0.html)); however, it was deemed worthwhile to take some action now. After discussion of all the options, EWG adopted [P3861](https://wg21.link/P3861), which takes the pragmatic minimal approach and instead requires that standard library types `std::string_view`, `std::span`, `std::tuple`, `std::optional`, and `std::variant` become structural and so can be used as template arguments.
 
-This still expands the scope of user-defined classes as template arguments. Given `template<std::string_view str>`, any user-defined type which is implicitly convertible to `std::string_view` can be used as an argument to that template.
+This still expands the scope of user-defined classes as template arguments. Given `template<std::string_view str>`, any user-defined type which is implicitly convertible to `std::string_view` can be used as an argument to that template. String literals still require today's trick of a static string implementation before `f<"foo">` to compile.
 
 ### Fixing Allocation of `std::execution::task`
 
