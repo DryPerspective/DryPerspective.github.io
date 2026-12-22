@@ -41,7 +41,7 @@ params:
     iconHeight: 32
 
   author: "Matthew Taylor"
-  description: "Weird corners of C++, chased down until it's clear whether the fault is the compiler, the standard, or me."
+  description: "A blog about C++, its quirks, and what the standard says."
   comments: true
   ShowCodeCopyButtons: true
 
@@ -65,7 +65,7 @@ params:
   # Homepage intro: heading, blurb, then the social icons. Both markdown.
   homeInfoParams:
     Title: "Substitution Failure"
-    Content: "Weird quirks of C++, written up as I stumble across them."
+    Content: "A blog about C++, its quirks, and what the standard says."
 
   giscus:
     repo: "DryPerspective/DryPerspective.github.io"
